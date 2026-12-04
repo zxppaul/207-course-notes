@@ -62,9 +62,9 @@ public class Point {
     if (this == o) {
       return true;
     }
-    if (o instanceof Point){
+    if (o instanceof Point) {
       Point other = (Point) o;
-      return this.getX() == other.getX() && this.getY() == other.getY();
+      return x == other.x && y == other.y;
     }
     return false;
   }

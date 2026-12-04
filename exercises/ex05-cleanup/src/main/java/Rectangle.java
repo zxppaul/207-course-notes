@@ -9,7 +9,7 @@ public class Rectangle {
    * Creates a new rectangle.
    *
    * @param w width of the rectangle.
-   * @param h height fo the rectangle.
+   * @param h height of the rectangle.
    */
   public Rectangle(double w, double h) {
     this.width = w;
@@ -17,9 +17,9 @@ public class Rectangle {
   }
 
   /**
-   * Double rectangle's area.
+   * Returns the area of this rectangle.
    *
-   * @return a doubled area
+   * @return the product of the width and height
    */
   public double area() {
     return width * height;

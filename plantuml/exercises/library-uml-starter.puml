@@ -27,19 +27,70 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+' Candidate entities are Item, Member, Librarian, Loan, Hold, and Catalogue.
+' Title, catalogue number, member number, loan period, and late fee are values.
+' Library names the system. Member and Librarian have no specified shared behavior.
+' Books and DVDs share borrowing behavior and differ in their fixed loan periods.
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+abstract class BorrowableItem {
+  - loanPeriodWeeks : int
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+  + borrow(member : Member) : Loan
+  + requestHold(member : Member) : Hold
+  + returnItem() : void
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class Book
+class DVD
+class ReferenceItem
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class Member {
+  - memberNumber : String
+  - lateFee : BigDecimal
+  + logIn(memberNumber : String) : boolean
+  + borrow(item : BorrowableItem) : Loan
+  + placeHold(item : BorrowableItem) : Hold
+  + waiveLateFee() : void
+}
 
-' TODO: add the arrows between all of your types.
+class Librarian {
+  + addItem(catalogue : Catalogue, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Catalogue {
+  + findItem(catalogueNumber : String) : Item
+  + addItem(item : Item) : void
+}
+
+class Loan {
+  - dueDate : LocalDate
+}
+
+class Hold
+
+Item <|-- BorrowableItem
+Item <|-- ReferenceItem
+BorrowableItem <|-- Book : 3 weeks
+BorrowableItem <|-- DVD : 1 week
+Catalogue "1" -- "0..*" Item : indexes by unique catalogue number
+Librarian ..> Catalogue
+Librarian ..> Member
+BorrowableItem "1" -- "0..1" Loan : current loan
+BorrowableItem "1" -- "0..*" Hold : holds
+Member "1" -- "0..*" Loan : borrower
+Member "1" -- "0..*" Hold : requester
+
+' Hold walk-through
+' 1. Member logs in with the member number and selects an item found by Catalogue.
+' 2. Member asks BorrowableItem to place the hold.
+' 3. BorrowableItem checks whether it has a current Loan. It declines if there
+'    is no current loan or creates and records a Hold for the Member otherwise.
+' 4. The recorded Hold links the requester with the item for later lookup.
+'
+' Keeping the current loan with BorrowableItem makes the hold check local.
+' A separate loan register could centralize loan history and borrower queries,
+' but each hold request would then need a lookup through that register.
 
 @enduml

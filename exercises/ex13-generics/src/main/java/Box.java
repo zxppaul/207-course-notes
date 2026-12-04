@@ -15,10 +15,10 @@ public class Box<T> {
   /**
    * Stores {@code item} in this box.
    *
-   * @param item the value to store
+   * @param item the value to store, or null to empty the box
    */
   public void set(T item) {
-    // TODO: store item in this box's field (mind the shadowing — use `this`).
+    this.item = item;
   }
 
   /**
@@ -27,18 +27,16 @@ public class Box<T> {
    * @return the stored value
    */
   public T get() {
-    // TODO
-    return null;
+    return item;
   }
 
   /**
    * Returns whether this box is empty (holds no item).
    *
-   * @return true iff no item has been stored
+   * @return true iff the box currently holds no item
    */
   public boolean isEmpty() {
-    // TODO
-    return false;
+    return item == null;
   }
 
   /**
@@ -52,7 +50,6 @@ public class Box<T> {
    * @return whichever of a and b is greater (a if they are equal)
    */
   public static <T extends Comparable<T>> T max(T a, T b) {
-    // TODO: use a.compareTo(b) to decide which to return.
-    return a;
+    return a.compareTo(b) >= 0 ? a : b;
   }
 }
